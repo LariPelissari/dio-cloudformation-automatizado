@@ -41,6 +41,7 @@ Durante a execução da stack **DIO-CloudFormation-Automatizado**, foram criados
 
 ## 🗂️ Estrutura do Projeto
 
+```
 DIO-CloudFormation-Automatizado/
 ├── template.yaml              # Template principal do CloudFormation (Infraestrutura como Código)
 ├── README.md                  # Documentação do projeto
@@ -48,7 +49,7 @@ DIO-CloudFormation-Automatizado/
     ├── eventos.png            # Log de eventos da stack
     ├── recursos.png           # Recursos criados automaticamente
     └── saida.png              # Saída com informações da instância (ex: IP público)
-
+```
 
 ---
 
