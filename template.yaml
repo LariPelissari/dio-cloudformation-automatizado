@@ -1,0 +1,41 @@
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "Stack DIO - Exemplo de criação de uma EC2 com CloudFormation"
+
+Parameters:
+  InstanceType:
+    Description: Tipo da instância EC2
+    Type: String
+    Default: t3.micro
+    AllowedValues:
+      - t2.micro
+      - t2.small
+      - t3.micro
+    ConstraintDescription: deve ser um tipo de instância EC2 válido.
+
+Resources:
+  EC2SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Permitir SSH de qualquer lugar
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+
+  EC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      SecurityGroups:
+        - !Ref EC2SecurityGroup
+      ImageId: ami-0c7217cdde317cfec  # Amazon Linux 2 atualizado - us-east-1
+      Tags:
+        - Key: Name
+          Value: DIO-CloudFormation-Instance
+
+Outputs:
+  InstancePublicIP:
+    Description: IP público da instância EC2
+    Value: !GetAtt EC2Instance.PublicIp
